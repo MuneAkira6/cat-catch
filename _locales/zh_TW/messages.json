@@ -1030,5 +1030,17 @@
   },
   "send2localTips": {
     "message": "在發送前合併數據？點擊【確定】合併，或點擊【取消】逐條發送。"
+  },
+  "autoRetry": {
+    "message": "自動重試失敗片段"
+  },
+  "autoRetryDelay": {
+    "message": "重試間隔"
+  },
+  "autoRetryMaxAttempts": {
+    "message": "最大重試次數 (0=無限)"
+  },
+  "seconds": {
+    "message": "秒"
   }
 }

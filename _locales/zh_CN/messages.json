@@ -1030,5 +1030,17 @@
   },
   "send2localTips": {
     "message": "是否合并数据发送？点击【确定】合并，点击【取消】逐条发送。"
+  },
+  "autoRetry": {
+    "message": "自动重试失败片段"
+  },
+  "autoRetryDelay": {
+    "message": "重试间隔"
+  },
+  "autoRetryMaxAttempts": {
+    "message": "最大重试次数 (0=无限)"
+  },
+  "seconds": {
+    "message": "秒"
   }
 }

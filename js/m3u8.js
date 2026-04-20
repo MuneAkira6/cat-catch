@@ -1464,6 +1464,7 @@ function downloadNew(start = 0, end = _fragments.length) {
     down.on('downloadError', function (fragment, error) {
         $("#ForceDownload").show(); // 强制下载
         $("#errorDownload").show(); // 重下所有失败项
+        $("#autoRetryGroup").show(); // 自动重试控件
 
         const item = itemDOM.get(fragment.index);
         item.root.classList.add("error");
@@ -1591,6 +1592,46 @@ function downloadNew(start = 0, end = _fragments.length) {
                 itemDOM.get(fragment.index)?.retryBtn.click();
             }, index * 233);
         });
+    });
+
+    // 自动重试
+    let autoRetryTimer = null;
+    let retryAttempts = new Map();
+
+    function startAutoRetry() {
+        stopAutoRetry();
+        let delay = parseInt($("#autoRetryDelay").val()) || 30;
+        let maxAttempts = parseInt($("#autoRetryMaxAttempts").val()) || 0;
+        autoRetryTimer = setInterval(function () {
+            if (down.errorItem.size === 0) {
+                stopAutoRetry();
+                $("#autoRetry").prop("checked", false);
+                return;
+            }
+            down.errorItem.forEach(function (fragment, index) {
+                let attempts = retryAttempts.get(fragment.index) || 0;
+                if (maxAttempts > 0 && attempts >= maxAttempts) { return; }
+                retryAttempts.set(fragment.index, attempts + 1);
+                setTimeout(() => {
+                    itemDOM.get(fragment.index)?.retryBtn.click();
+                }, index * 233);
+            });
+        }, delay * 1000);
+    }
+
+    function stopAutoRetry() {
+        if (autoRetryTimer) {
+            clearInterval(autoRetryTimer);
+            autoRetryTimer = null;
+        }
+    }
+
+    $("#autoRetry").off("change").on("change", function () {
+        if (this.checked) {
+            startAutoRetry();
+        } else {
+            stopAutoRetry();
+        }
     });
 
     // 停止下载

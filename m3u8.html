@@ -248,6 +248,12 @@
             <button class="openDir hide" data-i18n="downloadDir"></button>
             <!-- 全部重新下载 -->
             <button id="errorDownload" class="hide button2" data-i18n="redownloadFailedItems"></button>
+            <!-- 自动重试 -->
+            <div class="textColor m3u8checkbox hide" id="autoRetryGroup">
+              <label><input type="checkbox" id="autoRetry" /> <span data-i18n="autoRetry"></span></label>
+              <span data-i18n="autoRetryDelay"></span> <input type="number" value="30" id="autoRetryDelay" min="5" max="300" style="width: 45px;" /> <span data-i18n="seconds"></span>
+              <span data-i18n="autoRetryMaxAttempts"></span> <input type="number" value="5" id="autoRetryMaxAttempts" min="0" max="99" style="width: 35px;" />
+            </div>
             <!-- 强制下载已有数据 -->
             <button id="ForceDownload" class="hide button2" data-i18n="downloadExistingData"></button>
             <!-- 停止下载 -->

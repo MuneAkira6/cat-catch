@@ -1030,5 +1030,17 @@
   },
   "send2localTips": {
     "message": "Merge data before sending? Click 'OK' to merge, or 'Cancel' to send individually."
+  },
+  "autoRetry": {
+    "message": "Auto-retry failed segments"
+  },
+  "autoRetryDelay": {
+    "message": "Retry interval"
+  },
+  "autoRetryMaxAttempts": {
+    "message": "Max retry attempts (0=unlimited)"
+  },
+  "seconds": {
+    "message": "seconds"
   }
 }
