@@ -546,7 +546,14 @@
     }
 
     function isUrl(str) {
-        return (str.startsWith("http://") || str.startsWith("https://") || str.startsWith("//"));
+        if (str.startsWith("http://") || str.startsWith("https://") || str.startsWith("//")) {
+            return true;
+        }
+        // 检测以媒体扩展名结尾的相对路径
+        if (/\.(?:m3u8|m3u|mpd|mp4|mp3|flv)(?:\?.*)?$/i.test(str)) {
+            return true;
+        }
+        return false;
     }
     function isFullM3u8(text) {
         let tsLists = text.split("\n");
@@ -612,10 +619,7 @@
     function getExtension(str) {
         let ext;
         try {
-            if (str.startsWith("//")) {
-                str = location.protocol + str;
-            }
-            ext = new URL(str);
+            ext = new URL(str, location.href);
         } catch (e) { return undefined; }
         ext = ext.pathname.split(".");
         if (ext.length == 1) { return undefined; }
@@ -809,8 +813,10 @@
                             // 清理URL
                             url = url.replace(/['"]/g, '').trim();
                             if (url && !url.startsWith('http')) {
-                                // 补全协议
-                                url = window.location.protocol + '//' + url.replace(/^\/\//, '');
+                                // 使用URL构造函数正确解析相对路径
+                                try {
+                                    url = new URL(url, location.href).href;
+                                } catch (e) { continue; }
                             }
                             if (url && isUrl(url)) {
                                 postData({ action: "catCatchAddMedia", url: url, href: location.href, ext: "m3u8" });
